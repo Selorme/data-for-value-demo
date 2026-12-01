@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data for Value: Final Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the team's final report, calm and academic, conclusion first, every claim from the project record.
+   IDEA: the same rail line as the master journey site, now eight stations: the eight required parts.
+   PICTURE: the eight-part route at the top as the table of contents; one chart for the workshop.
+   COLOUR and TYPE: the journey theme exactly: light or dark by device, rail blue, signal orange; Space Grotesk + Inter.
+   LAYOUT: header and abstract, route, eight numbered parts in one reading column, references. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F2F4F6,#0F161D);--surface:light-dark(#FFFFFF,#17212B);--surface-2:light-dark(#E7EBEF,#1F2B37);
+ --ink:light-dark(#16212C,#EAF0F5);--ink-2:light-dark(#44515E,#B6C2CD);--ink-3:light-dark(#66727E,#8D9AA6);--line:light-dark(#D3D9DF,#2C3946);
+ --rail:light-dark(#1F5F9E,#6EA8E6);--rail-soft:light-dark(#DCE8F4,#1C3149);--signal:light-dark(#C55A22,#F08A55);--signal-soft:light-dark(#FBE7DB,#3A2418);
+ --on-rail:light-dark(#FFFFFF,#0F161D);--fd:'Space Grotesk','Trebuchet MS',Arial,sans-serif;--fb:Inter,Arial,sans-serif;--r:14px}
+html,:root[data-theme]{color-scheme:light dark!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--fb);overflow-x:clip}
+a{color:var(--rail)}
+h1,h2,h3{font-family:var(--fd);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:6px}
+h3{font-size:1.15rem;margin:26px 0 8px}
+p{margin:0 0 .9em}
+ul,ol{margin:.3em 0 1em;padding-left:1.2em}li{margin:.35em 0}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+.col{max-width:760px}
+.muted{color:var(--ink-3);font-size:.9rem}
+.kick{color:var(--signal);font-weight:600;font-size:.92rem;margin-bottom:8px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px;border-radius:6px}
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{flex:none;display:flex;align-items:center;gap:10px;font:600 1rem var(--fd);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--rail);color:var(--on-rail);display:grid;place-items:center;font-style:normal;font-size:.9rem}
+.nav{flex:1;display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 .86rem var(--fb);text-decoration:none}
+.nav a:hover{border-color:var(--rail);background:var(--rail-soft)}
+.nav a.on{background:var(--rail);border-color:var(--rail);color:var(--on-rail)}
+@media(max-width:900px){.bar{position:static}.brand span{display:none}}
+.hero{padding:clamp(36px,5vw,60px) 0 26px}
+.team{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;color:var(--ink-2)}
+.abstract{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin-top:24px}
+.abstract h2{font-size:1.1rem;margin-bottom:8px}
+.route{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-top:18px;padding:18px 16px 14px;overflow-x:auto}
+.line{position:relative;display:flex;min-width:760px;padding-top:4px}
+.line::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:8px;border-radius:4px;background:var(--rail)}
+.stop{flex:1 1 0;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;padding:0 4px;min-height:44px}
+.stop .dot{width:38px;height:38px;border-radius:50%;background:var(--surface);border:5px solid var(--rail);display:grid;place-items:center;font:700 .9rem var(--fd);color:var(--rail)}
+.stop .t{font-size:.8rem;line-height:1.25;color:var(--ink-2);margin-top:8px;max-width:110px}
+.stop:hover .dot{background:var(--rail);color:var(--on-rail)}
+.part{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0}
+.grid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px}
+.num{font:700 clamp(2.4rem,5vw,3.4rem)/1 var(--fd);color:var(--rail)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:4px}}
+.lead{font-size:1.1rem;color:var(--ink-2)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:16px 0}
+.box.soft{background:var(--rail-soft);border-color:transparent}
+.box.warm{background:var(--signal-soft);border-color:transparent}
+.box h3{margin-top:0}
+.rq{border-left:4px solid var(--signal);background:var(--signal-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:14px 0;font-size:1.08rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+.cards .box{margin:0}
+.cards p{font-size:.95rem;color:var(--ink-2);margin:0}
+.scroll{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--surface)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:600 .78rem var(--fb);color:var(--ink-3);background:var(--surface-2)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+caption{caption-side:bottom;text-align:left;font-size:.85rem;color:var(--ink-3);padding-top:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink-3);font-weight:600}}
+.bars{display:grid;gap:9px;margin:12px 0}
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr) 96px;gap:10px;align-items:center;font-size:.92rem}
+.hb .tr{height:16px;background:var(--surface-2);border-radius:8px;overflow:hidden}
+.hb .fl{display:block;height:100%;background:var(--rail);border-radius:8px}
+.hb.low .fl{background:var(--signal)}
+.hb .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+@media(max-width:520px){.hb{grid-template-columns:84px minmax(0,1fr) auto;font-size:.82rem;gap:8px}}
+blockquote{margin:12px 0;padding-left:14px;border-left:3px solid var(--rail);color:var(--ink-2);font-style:italic}
+.refs li{font-size:.92rem;color:var(--ink-2)}
+
+.hub{margin-top:22px}
+#helmiHub{display:block;width:100%;max-width:1100px;margin:0 auto;overflow:visible}
+.track{fill:none;stroke:var(--rail);stroke-width:12}
+.ties{fill:none;stroke:var(--bg);stroke-width:4;stroke-dasharray:3 22}
+.train rect{fill:var(--signal)}.train .lamp{fill:#fff6c9}
+.head{fill:var(--rail)}.face{fill:light-dark(#EAF3FC,#22344A)}
+.ew{fill:#fff}.pu{fill:#16212C}
+.mouth{fill:none;stroke:#16212C;stroke-width:7;stroke-linecap:round}
+:root .mouth{stroke:light-dark(#16212C,#EAF0F5)}
+.blush{fill:var(--signal);opacity:.35}
+.ant{stroke:var(--rail);stroke-width:8;stroke-linecap:round}
+.sig{fill:var(--signal)}
+.arm{fill:none;stroke:var(--rail);stroke-width:16;stroke-linecap:round;transition:transform .35s}
+.armR{transform-box:fill-box;transform-origin:0% 0%}.armL{transform-box:fill-box;transform-origin:100% 0%}
+#helmi.wave .armR{transform:rotate(-70deg)}#helmi.wave .armL{transform:rotate(70deg)}
+@media(prefers-reduced-motion:no-preference){
+ .bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+ .sig{animation:sig 1.6s ease-in-out infinite}@keyframes sig{50%{opacity:.35}}
+ .eye{animation:blink 5s infinite}@keyframes blink{0%,95%,100%{transform:var(--et) scaleY(1)}97%{transform:var(--et) scaleY(.1)}}
+}
+@media(prefers-reduced-motion:reduce){.train{display:none}}
+.bub{fill:var(--surface);stroke:var(--line);stroke-width:2}.tail{stroke:none}
+.bt{font:600 19px var(--fb);fill:var(--ink);text-anchor:middle}
+.st{cursor:pointer;outline:none}
+.st-ring{fill:var(--surface);stroke:var(--rail);stroke-width:8;transition:fill .2s}
+.st .ic{stroke:var(--rail);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none;transform:scale(1.25)}
+.st .ic .fillc{fill:var(--rail);stroke:none}
+.badge{fill:var(--signal)}.bn{font:700 18px var(--fd);fill:#fff;text-anchor:middle}
+.sl{font:600 24px var(--fd);fill:var(--ink);text-anchor:middle}
+.st:hover .st-ring,.st:focus-visible .st-ring{fill:var(--rail)}
+.st:hover .ic,.st:focus-visible .ic{stroke:var(--on-rail)}.st:hover .ic .fillc,.st:focus-visible .ic .fillc{fill:var(--on-rail)}
+.st:focus-visible .st-ring{stroke:var(--signal)}
+.st{transition:transform .2s}
+.hub-list{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hub-list a{display:flex;gap:8px;overflow-wrap:anywhere;align-items:center;min-height:48px;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem}
+.hub-list b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--rail);color:var(--on-rail);display:grid;place-items:center;font:700 .85rem var(--fd)}
+@media(max-width:720px){.hub-list{display:grid}.sl,#say{display:none}}
+.hub-more{text-align:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--rail);color:var(--on-rail);font-weight:600;text-decoration:none;margin:4px}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+body:not(.reading) .part{display:none}
+body.reading .hero{display:none}
+body.reading .part{display:none;border-top:0}
+body.reading .part.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.nav a.home{background:var(--signal-soft);border-color:transparent}.nav a.home.on{background:var(--rail);color:var(--on-rail)}
+.btn.sm{min-height:36px;padding:5px 14px;font-size:.88rem;margin:0;white-space:nowrap}.where{font-size:.85rem;color:var(--ink-3)}table.apx td.lk{width:1%}@media(min-width:601px){table.apx td.lk{white-space:nowrap}}table.apx code{font-size:.85em}
+dialog#viewer{width:min(1100px,96vw);height:92vh;max-height:92vh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog#viewer::backdrop{background:rgba(10,16,22,.6)}
+.vbar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+.vbar b{font-family:var(--fd);font-size:1.05rem}.vact{display:flex;gap:8px;flex:none}
+#vBody{height:calc(92vh - 60px);overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#vBody img{width:100%;max-width:980px;height:auto;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+#vBody video{width:100%;max-width:980px;border-radius:8px;background:#000}
+#vBody .md{max-width:820px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;overflow-x:auto}
+#vBody .md table{font-size:.85rem}
+
+#buddy{position:fixed;left:0;top:0;z-index:30;width:78px;height:92px;pointer-events:auto;cursor:pointer;will-change:transform;display:none;background:none;border:0;padding:0}
+body.reading #buddy{display:block}
+#buddy svg{width:100%;height:100%;overflow:visible}
+#buddy .bh{fill:var(--rail)}#buddy .bf{fill:light-dark(#EAF3FC,#22344A)}#buddy .bw{fill:#fff}#buddy .bp{fill:#16212C}
+#buddy .bm{fill:none;stroke:light-dark(#16212C,#EAF0F5);stroke-width:5;stroke-linecap:round}
+#buddy .ba{stroke:var(--rail);stroke-width:5;stroke-linecap:round}#buddy .bs{fill:var(--signal)}
+#buddy .barm{fill:none;stroke:var(--rail);stroke-width:9;stroke-linecap:round;transform-box:fill-box;transform-origin:100% 0;transition:transform .3s}
+#buddy.wave .barm{transform:rotate(55deg)}#buddy .barm.r{transform-origin:0 0}#buddy.wave .barm.r{transform:rotate(-55deg)}
+#buddyTip{position:absolute;left:0;bottom:100%;margin-bottom:4px;width:max-content;white-space:normal;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px 12px;font:600 .82rem var(--fb);box-shadow:0 2px 10px rgba(0,0,0,.12);opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+#buddy.talk #buddyTip{opacity:1;transform:none}
+#buddy.left #buddyTip{left:auto;right:0}#buddy.corner #buddyTip{display:none}
+@media(prefers-reduced-motion:no-preference){#buddy .bb{animation:bbob 2.6s ease-in-out infinite}@keyframes bbob{50%{transform:translateY(-5px)}}
+ #buddy .be{animation:bblink 4.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes bblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}}
+@media(max-width:900px){#buddy{width:50px;height:59px}#buddyTip{font-size:.75rem}}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-3);font-size:.88rem}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+ <a class="brand" href="#top"><i>H</i><span>Final report</span></a>
+ <nav class="nav" id="nav" aria-label="Report sections">
+  <a href="#top" class="home">Helmi</a><a href="#p1">1 Background</a><a href="#p2">2 Context</a><a href="#p3">3 Research questions</a><a href="#p4">4 Methods</a><a href="#p5">5 Results</a><a href="#p6">6 Limitations</a><a href="#p7">7 Recommendations</a><a href="#p8">8 Continuation</a><a href="#appendix">Appendix</a><a href="#refs">References</a>
+ </nav>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+ <p class="kick">Final project report · Demola, RAIDE portfolio · Tampere University SDL.570 and AISS.700 · 7 December 2026</p>
+ <h1>Designing the data-for-value conversation in personal AI agents</h1>
+ <p class="lead" style="margin-top:12px;max-width:68ch">Tell once, share selectively, stay in control: can a personal AI agent make data sharing accessible, private, and worth it?</p>
+ <div class="team"><span>Ruth Selorme Acolatse</span><span>Yue (Dora) Du</span><span>Towhidul Islam</span><span>Rui Feng</span><span>Partner facilitator: Jere Wessman, Demola</span></div>
+
+<div class="hub">
+<svg id="helmiHub" viewBox="-270 -50 1540 880" role="group" aria-label="Helmi with the eight parts of the report">
+ <ellipse class="track" cx="500" cy="390" rx="400" ry="290"/>
+ <ellipse class="ties" cx="500" cy="390" rx="400" ry="290"/>
+ <g class="train"><rect x="-22" y="-12" width="44" height="24" rx="10"/><circle cx="12" cy="0" r="4" class="lamp"/>
+  <animateMotion dur="26s" repeatCount="indefinite" rotate="auto" path="M500 100 A400 290 0 1 1 499.9 100"/></g>
+ <g id="helmi" transform="translate(500 360)">
+  <g class="bob">
+   <line x1="0" y1="-118" x2="0" y2="-150" class="ant"/><circle cx="0" cy="-158" r="12" class="sig"/>
+   <rect x="-118" y="-118" width="236" height="196" rx="70" class="head"/>
+   <rect x="-90" y="-88" width="180" height="128" rx="48" class="face"/>
+   <g class="eye" transform="translate(-38 -32)"><ellipse rx="20" ry="24" class="ew"/><circle r="10" class="pu"/></g>
+   <g class="eye" transform="translate(38 -32)"><ellipse rx="20" ry="24" class="ew"/><circle r="10" class="pu"/></g>
+   <path d="M-30 6 Q0 30 30 6" class="mouth"/>
+   <ellipse cx="-66" cy="8" rx="12" ry="7" class="blush"/><ellipse cx="66" cy="8" rx="12" ry="7" class="blush"/>
+   <path d="M-118 -10 q-40 10 -46 44" class="arm armL"/><path d="M118 -10 q40 10 46 44" class="arm armR"/>
+  </g>
+ </g>
+ <g id="say" transform="translate(500 518)"><rect x="-230" y="-32" width="460" height="64" rx="32" class="bub"/><path d="M-12 -31 l12 -16 l12 16" class="bub tail"/>
+  <text id="sayT" class="bt" y="7">Hi, I'm Helmi. Pick a stop to read our report.</text></g>
+ <a class="st" href="#p1" data-t="Why we started: people explain themselves again and again." transform="translate(500 100)" aria-label="Part 1: Background">
+ <circle class="st-ring" r="52"/><g class="ic"><path d="M0-20a14 14 0 0 0-8 25v6h16v-6A14 14 0 0 0 0-20z" fill="none"/><path d="M-6 16h12M-4 21h8"/></g>
+ <circle class="badge" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">1</text>
+ <text class="sl" y="-78">Background</text></a><a class="st" href="#p2" data-t="Who's involved: travellers, businesses, data holders and the law." transform="translate(783 185)" aria-label="Part 2: Context">
+ <circle class="st-ring" r="52"/><g class="ic"><circle cx="-8" cy="-8" r="6" fill="none"/><circle cx="9" cy="-6" r="5" fill="none"/><path d="M-19 14a11 11 0 0 1 22 0M4 13a9 9 0 0 1 15-5" fill="none"/></g>
+ <circle class="badge" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">2</text>
+ <text class="sl" x="70" y="8" style="text-anchor:start">Context</text></a><a class="st" href="#p3" data-t="Can a personal AI agent make sharing accessible, private and worth it?" transform="translate(900 390)" aria-label="Part 3: Research questions">
+ <circle class="st-ring" r="52"/><g class="ic"><path d="M-8-9a8 8 0 1 1 11 7c-3 2-3 4-3 7" fill="none"/><circle cx="0" cy="13" r="1.8" class="fillc"/></g>
+ <circle class="badge" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">3</text>
+ <text class="sl" x="70" y="8" style="text-anchor:start">Research questions</text></a><a class="st" href="#p4" data-t="Prototypes, films, a workshop and a demo fair." transform="translate(783 595)" aria-label="Part 4: Methods">
+ <circle class="st-ring" r="52"/><g class="ic"><path d="M-7-18h14M-4-18v12l-11 20a3 3 0 0 0 3 4h24a3 3 0 0 0 3-4l-11-20v-12M-10 6h20" fill="none"/></g>
+ <circle class="badge" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">4</text>
+ <text class="sl" x="70" y="8" style="text-anchor:start">Methods</text></a><a class="st" href="#p5" data-t="Even confident users kept most data back." transform="translate(500 680)" aria-label="Part 5: Results">
+ <circle class="st-ring" r="52"/><g class="ic"><path d="M-16 16h32M-11 12v-10M-2 12v-20M7 12v-14" /></g>
+ <circle class="badge" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">5</text>
+ <text class="sl" y="90">Results</text></a><a class="st" href="#p6" data-t="Who we couldn't reach, and what we learned." transform="translate(217 595)" aria-label="Part 6: Limitations">
+ <circle class="st-ring" r="52"/><g class="ic"><path d="M-10 18v-36M-10-17h20l-5 7 5 7h-20" fill="none"/></g>
+ <circle class="badge" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">6</text>
+ <text class="sl" x="-70" y="8" style="text-anchor:end">Limitations</text></a><a class="st" href="#p7" data-t="The accessible path must be the private path." transform="translate(100 390)" aria-label="Part 7: Recommendations">
+ <circle class="st-ring" r="52"/><g class="ic"><rect x="-15" y="-17" width="30" height="34" rx="4" fill="none"/><path d="M-9-6l3 3 6-6M-9 8l3 3 6-6M5-4h4M5 10h4" fill="none"/></g>
+ <circle class="badge" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">7</text>
+ <text class="sl" x="-70" y="8" style="text-anchor:end">Recommendations</text></a><a class="st" href="#p8" data-t="Where this could go next." transform="translate(217 185)" aria-label="Part 8: Continuation">
+ <circle class="st-ring" r="52"/><g class="ic"><path d="M-16 0h30M4-10l10 10-10 10" fill="none"/></g>
+ <circle class="badge" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">8</text>
+ <text class="sl" x="-70" y="8" style="text-anchor:end">Continuation</text></a>
+</svg>
+<div class="hub-list"><a href="#p1"><b>1</b>Background</a><a href="#p2"><b>2</b>Context</a><a href="#p3"><b>3</b>Research questions</a><a href="#p4"><b>4</b>Methods</a><a href="#p5"><b>5</b>Results</a><a href="#p6"><b>6</b>Limitations</a><a href="#p7"><b>7</b>Recommendations</a><a href="#p8"><b>8</b>Continuation</a></div>
+<p class="hub-more"><a class="btn" href="#summary">Read the summary</a> <a class="btn ghost" href="#appendix">Appendix</a> <a class="btn ghost" href="#refs">References</a></p>
+</div>
+</div></section>
+
+<section class="part" id="summary"><div class="wrap grid"><div class="num" style="font-size:1.6rem">Summary</div><div class="col">
+  <h2>Summary</h2>
+  <p>Personal AI agents may soon arrange everyday services for us, exchanging our data with businesses and with the businesses' own agents. We asked whether such an agent can make sharing data accessible, private and worth it, with particular attention to people whose access needs already push them to disclose more than others. Over seven weeks we built five generations of a prototype assistant, Helmi, on about 64,000 rows of synthetic data for eight invented travellers, ran an exploratory workshop with four technologically confident students, and tested a live version in which two different AI models negotiate on the traveller's and the business's behalf at Demola's demo fair.</p>
+  <p style="margin:0">Even technologically confident participants kept most data back, and their trust depended on the conditions of sharing rather than on the technology. Needing access weakened the freedom to say no, and understanding the controls turned out to be part of control. We propose that the accessible route must never be the less private route, that agents should share the need rather than the record, and that language models should write the words while code decides what data moves.</p>
+ </div></div></section>
+
+<!-- 1 -->
+<section class="part" id="p1"><div class="wrap grid"><div class="num">1</div><div class="col">
+ <h2>Project background and motivation</h2>
+ <p class="lead">Data about each of us already sits in many places, yet people with access needs still explain themselves again and again.</p>
+ <p>Health records sit in Kanta, benefits in Kela, transactions at the bank, plans in a calendar, movements in a phone's location history. A person who is blind, uses a wheelchair or manages a health condition nevertheless repeats the same explanations to every train operator, hotel and restaurant: what assistance they need, where the guide dog will lie, which dishes are safe. Each explanation costs time, and often more information is handed over than the service needs.</p>
+ <p>Our team came to the project interested in whether emerging AI systems genuinely improve accessibility for people with lower digital confidence. A chatbot can look intuitive and still require people to organise a question, explain their needs, judge a plausible-sounding answer or speak clearly enough to be recognised. Those requirements can themselves be barriers. Our focus was therefore not only on what an AI agent can do, but on whether people can understand and control what it does for them.</p>
+ <h3>The brief</h3>
+ <p>Demola's challenge, "Designing the Data-for-Value Conversation in Personal AI Agents", part of its RAIDE portfolio, asked us to imagine a world where people have personal AI agents that coordinate everyday services with businesses and with other agents. Early partner discussions mapped stakeholders, the benefits for users and businesses, security and liability, and the choice between data that stays at its source and central copies. We took the user's side, kept businesses and the wider data ecosystem in view, and added an accessibility lens: who benefits, who is excluded, and what new burdens convenience brings.</p>
+ <h3>Why it matters now</h3>
+ <ul>
+  <li>Agents that act on a person's behalf are moving from research into products, and they will need to ask for, and be asked for, personal data.</li>
+  <li>When people feel watched anyway, they stop guarding their data: "I need the service, so I give it." Our first partner conversation and our workshop both surfaced this resignation.</li>
+  <li>For people with disabilities the pressure is sharper. A service that only works if you disclose more is not a free choice.</li>
+ </ul>
+</div></div></section>
+
+<!-- 2 -->
+<section class="part" id="p2"><div class="wrap grid"><div class="num">2</div><div class="col">
+ <h2>Context and stakeholder groups</h2>
+ <p class="lead">The concept sits between people, the businesses that serve them, the institutions that hold their data, and the law that governs it.</p>
+ <h3>Context</h3>
+ <p>The project ran in autumn 2026 as an interdisciplinary course project at Tampere University with Demola as partner. EU law already points in the direction of "tell once, share selectively": GDPR's purpose limitation and data minimisation, the European Digital Identity Wallet with selective disclosure, which every member state must offer by the end of 2026, the Data Governance Act's rules for neutral data intermediaries, and the European Disability Card, which replaces repeated explanations with a verified card. Accessibility rules for new payment terminals have applied since June 2025, but older touch-screen terminals remain in use.</p>
+ <h3>Stakeholder groups</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Group</th><th>In this project</th><th>Main concern</th><th>How we engaged them</th></tr></thead><tbody>
+  <tr><td>Partner</td><td>Demola (RAIDE portfolio), facilitator Jere Wessman</td><td>The future of B2C and B2B agent interaction; finding the right questions</td><td>Three working sessions (October, 4 and 16 November) and the demo fair</td></tr>
+  <tr><td>People with access needs</td><td>Personas: Aino (wheelchair), Elina (blind, guide dog), Juho (Deaf), Ahmed (type 1 diabetes), Pekka (72, rollator, hearing aids), Ravi (autistic, ADHD)</td><td>Not explaining again; not paying for access with privacy</td><td>Through personas and synthetic data</td></tr>
+  <tr><td>Everyday travellers</td><td>Sanna (no particular need), Laura with baby Onni, a family</td><td>Convenience, offers, control</td><td>Personas</td></tr>
+  <tr><td>Young, technologically confident adults</td><td>University students, mostly computer science and engineering</td><td>Believable security; other people's data in chats and photos</td><td>Workshop on 9 November (four participants)</td></tr>
+  <tr><td>Older adults with lower digital confidence</td><td>Our original target group</td><td>Access to services that are moving online</td><td>Set aside as a primary target after the first partner session; remains the motivation</td></tr>
+  <tr><td>Businesses (B2C)</td><td>Invented transport, hotel, bistro owned by the hotel, venue, insurer and extras</td><td>What a visit needs, offers in return, liability, retention</td><td>Business mode, the stand screen and live bots</td></tr>
+  <tr><td>Businesses (B2B)</td><td>Visitors at Demola's demo fair</td><td>Sharing interpretations, not raw data; competitors</td><td>Conversations at the stand, 18 November</td></tr>
+  <tr><td>Data holders</td><td>Health records, benefits, banks, Google, health apps, loyalty schemes (all invented)</td><td>Holding data at the source; permissioned access</td><td>Modelled as setup A and setup B</td></tr>
+  <tr><td>Regulators</td><td>GDPR, eIDAS 2 and the EUDI Wallet, Data Governance Act, Data Act, EHDS, AI Act, European Accessibility Act</td><td>Purpose, consent, human oversight, intermediary neutrality</td><td>Desk research brief, 5 November</td></tr>
+ </tbody></table></div>
+</div></div></section>
+
+<!-- 3 -->
+<section class="part" id="p3"><div class="wrap grid"><div class="num">3</div><div class="col">
+ <h2>Research questions</h2>
+ <div class="rq"><b>Main question:</b> Can a personal AI agent make data sharing accessible, private, and worth it?</div>
+ <p>Four sub-questions came out of the workshop and our team reflections:</p>
+ <ol>
+  <li><b>RQ1.</b> What evidence changes a data-sharing decision?</li>
+  <li><b>RQ2.</b> Can agents reduce the privacy cost of accessibility?</li>
+  <li><b>RQ3.</b> What makes consent usable across levels of digital confidence?</li>
+  <li><b>RQ4.</b> Which decisions should the agent make independently, and where should people step in?</li>
+ </ol>
+ <h3>How the questions evolved</h3>
+ <p>Demola framed the challenge as one of "unknown unknowns", where finding the right questions is itself an expected outcome. Our questions moved three times.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Question</th><th>What moved it</th></tr></thead><tbody>
+  <tr><td>Around 20 October</td><td>Does a guided request (who is asking, why, which data, for how long, what if I refuse) change what people allow and understand, compared with a standard Allow prompt?</td><td>The first prototypes were built as an A/B test.</td></tr>
+  <tr><td>Late October</td><td>Do personal AI agents make everyday services easier for people with lower digital confidence, and can people understand and control what the agent does?</td><td>The partner asked us to show what people get in return, and challenged older adults as the first target group.</td></tr>
+  <tr><td>4 November</td><td>How should the user's agent and the business's agent negotiate what a visit needs, and how much data and autonomy do people give their own agent?</td><td>The partner reframed the question as agent to agent; we proposed autonomy as the dimension to study.</td></tr>
+  <tr><td>After 9 November</td><td>RQ1 to RQ4 above</td><td>Workshop findings and team reflections.</td></tr>
+ </tbody></table></div>
+</div></div></section>
+
+<!-- 4 -->
+<section class="part" id="p4"><div class="wrap grid"><div class="num">4</div><div class="col">
+ <h2>Methods</h2>
+ <p class="lead">We worked exploratively, like a small team building a minimum viable product: research through design, where each prototype was a question made tangible, shown to the partner or to participants, and rebuilt from what we heard.</p>
+ <h3>4.1 Desk research</h3>
+ <p>We began with a GDPR and EU data-sharing brief that mapped the relevant articles to the prototype and summarised the EU Digital Identity Wallet, the Data Governance Act, the Data Act, the European Health Data Space, the European Disability Card and the AI Act.</p>
+ <h3>4.2 Synthetic data and personas</h3>
+ <p>A seeded generator produced the same invented records every time: about 8,000 rows per person (around 64,000 in total) across health records and prescriptions, benefits, bank transactions, location every 15 minutes, calendar, health app, loyalty card and travel history. Eight personas were chosen to compare a disability, a health condition, older age, a family situation and no particular need, each travelling differently but meeting the same five kinds of place: transport, a hotel, its bistro, an event and an insurer. Two data setups were modelled: A, where data stays at its source, and B, where a nightly copy sits on one server the person owns.</p>
+ <h3>4.3 Iterative prototypes</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Generation</th><th>Date</th><th>What it let us study</th></tr></thead><tbody>
+  <tr><td>A/B admin and participant pages</td><td>~20 Oct</td><td>Standard versus guided requests; keeping a copy versus losing access on withdrawal</td></tr>
+  <tr><td>A week with Helmi</td><td>24 Oct</td><td>Connecting services one at a time; scope of permissions</td></tr>
+  <tr><td>Four-persona demo</td><td>1–3 Nov</td><td>Live permission map, trip-only access, blocked cross-business reads, breach comparison of setups A and B</td></tr>
+  <tr><td>Trip mode and business mode</td><td>5–13 Nov</td><td>The participant sets up Helmi and lives with consequences; the business side of the exchange</td></tr>
+  <tr><td>Helmi Live</td><td>13–26 Nov</td><td>Two AI models negotiating live (GPT-OSS 120B for Helmi, Qwen for 19 business bots), with rules enforced in code</td></tr>
+ </tbody></table></div>
+ <h3>4.4 Scenario films</h3>
+ <p>Cut-paper stop-motion films showed each trip with the vault and then, in grey, without it. They were narrated and captioned, and revised three times. A further set of films was produced from recorded Helmi Live runs, with every message written by the two models.</p>
+ <h3>4.5 Partner sessions</h3>
+ <p>Three sessions with Demola, documented as notes, a memo and a transcript, shaped the target group, the research question and how to present the work.</p>
+ <h3>4.6 Persona workshop</h3>
+ <p>On 9 November we ran a 45-minute exploratory workshop with four participants. After an information sheet and consent, each scanned a QR slip, set up Helmi (what it may read, how much it decides, whether it writes messages, what it does when it cannot reach them) and played a trip as a randomly assigned persona, living with simulated consequences such as a refused insurance claim, a break-in, a cancelled train and moments when Helmi could not reach them. Participants then sorted 24 cards about their own life into four piles (Helmi answers alone, tells me after, must ask me first, never share), discussed ten questions at a round table with a neutral facilitator and a note-taker, and answered the same questions again. Answers were stored under codes, never names; the discussion was recorded and transcribed.</p>
+ <p>A 45-question survey had been prepared but was set aside on the partner's advice: at a stage where we were looking for the right questions, in-depth discussion was more useful than percentages.</p>
+ <h3>4.7 Field feedback</h3>
+ <p>At Demola's demo fair on 18 November visitors played Helmi Live on their own phones while a stand screen let them set up a business's bot. Feedback from two class status updates (12 and 26 November) was also recorded.</p>
+ <h3>4.8 Ethics</h3>
+ <p>All people, businesses and data in the prototypes are invented. Participants gave informed consent, were identified only by codes, and decided on behalf of an invented person rather than disclosing their own data.</p>
+</div></div></section>
+
+<!-- 5 -->
+<section class="part" id="p5"><div class="wrap grid"><div class="num">5</div><div class="col">
+ <h2>Results and outcomes</h2>
+ <p class="lead">The most technologically confident group we could find kept most data back, and what they shared depended on who was asking.</p>
+ <h3>5.1 Workshop: what each kind of place received</h3>
+ <div class="bars" role="img" aria-label="Share of requested items shared, all four players: event 82 percent, hotel 68, transport 60, bistro 46, extra places 35, insurer 14">
+  <div class="hb"><span>Event</span><span class="tr"><span class="fl" style="width:82%"></span></span><span class="v"><b>82%</b> · 9/11</span></div>
+  <div class="hb"><span>Hotel</span><span class="tr"><span class="fl" style="width:68%"></span></span><span class="v"><b>68%</b> · 13/19</span></div>
+  <div class="hb"><span>Transport</span><span class="tr"><span class="fl" style="width:60%"></span></span><span class="v"><b>60%</b> · 9/15</span></div>
+  <div class="hb"><span>Bistro, same owner</span><span class="tr"><span class="fl" style="width:46%"></span></span><span class="v"><b>46%</b> · 6/13</span></div>
+  <div class="hb"><span>Extra places</span><span class="tr"><span class="fl" style="width:35%"></span></span><span class="v"><b>35%</b> · 19/55</span></div>
+  <div class="hb low"><span>Insurer</span><span class="tr"><span class="fl" style="width:14%"></span></span><span class="v"><b>14%</b> · 4/28</span></div>
+ </div>
+ <p class="muted">Share of requested items that were shared, all four participants together.</p>
+ <p>Three of four participants shared nothing with the insurer; none let a business read WhatsApp or email, and none let Helmi read every source of their data. How many sources Helmi could read ranged from 3 of 19 to 17 of 20. The participant who opened the most sources also chose to be asked about every request. Nobody let Helmi share only the minimum on its own or use its judgement when they could not be reached.</p>
+ <div class="scroll"><table><thead><tr><th>Played as</th><th>Helmi could read</th><th>Helmi decides</th><th class="n">Times explaining*</th><th class="n">Minutes arranging*</th><th class="n">Insurance paid*</th><th class="n">Rows taken in break-in*</th><th class="n">Felt in control (1–5)</th></tr></thead><tbody>
+  <tr><td>Juho, Deaf</td><td>3 of 19</td><td>Follows rules</td><td class="n">13</td><td class="n">205</td><td class="n">230 €</td><td class="n">46</td><td class="n">4</td></tr>
+  <tr><td>Ravi, autistic</td><td>11 of 18</td><td>Suggests</td><td class="n">2</td><td class="n">65</td><td class="n">0 €</td><td class="n">2</td><td class="n">3</td></tr>
+  <tr><td>Pekka, 72</td><td>4 of 19</td><td>Suggests</td><td class="n">4</td><td class="n">235</td><td class="n">330 €</td><td class="n">3</td><td class="n">–</td></tr>
+  <tr><td>Elina, blind</td><td>17 of 20</td><td>Asks every time</td><td class="n">4</td><td class="n">220</td><td class="n">160 €</td><td class="n">9</td><td class="n">3</td></tr>
+ </tbody><caption>* Simulated by the prototype from each participant's choices. Ravi's claim was refused because diagnoses or chats had been shared with the insurer.</caption></table></div>
+ <h3>5.2 Four findings</h3>
+ <div class="cards">
+  <div class="box"><h3>Knowing the technology did not mean saying yes</h3><p>Choices depended on the place: events and hotels received most of what they asked for, the insurer almost nothing.</p></div>
+  <div class="box"><h3>Trust depended on the conditions of sharing</h3><p>A second sign-in, security people could believe, clear retention, and care for other people in chats and photos.</p></div>
+  <div class="box"><h3>Needing access weakens the freedom to say no</h3><p>Sharing the need or a verified disability card was preferred to sharing a diagnosis.</p></div>
+  <div class="box"><h3>Understanding the controls is part of control</h3><p>Participants asked for a walkthrough, less text before context, finer choices and the reason for each request.</p></div>
+ </div>
+ <blockquote>"They don't need to know what medicines I'm taking. It's already verified on the disability card." — workshop participant</blockquote>
+ <blockquote>"Your entire project is about trust." — workshop participant</blockquote>
+ <h3>5.3 Where people step in</h3>
+ <p>Participants let Helmi do the legwork and took over for the deal. For buying a car, Helmi could search and talk to the dealer's bot but the person would view the car and pay. For stocks, Helmi could act alone inside a spending limit. A saved card or ID was acceptable with a second sign-in on the phone; photos and private messages should be asked about every time. Four factors shaped these boundaries: money at stake, who is on the other side, a limit or second check, and how well the agent is trained.</p>
+ <h3>5.4 Feedback from the class and the fair</h3>
+ <p>Our lecturer pointed out that the film without the vault exaggerated failure: blind people get things done, it just takes longer. We revised the films to show time and effort instead. A news story of a blind customer who could not pay at a touch-screen terminal, and was offered help typing in her PIN, led to the project's central principle: the accessible route must never be the less private route. At the demo fair, business visitors encouraged us to lead with accessibility, noted that between suppliers and manufacturers interpretations are shared rather than raw data, asked for finer-grained access (one chat, not all chats), and raised the psychology of why people share.</p>
+ <h3>5.5 Helmi Live in recorded runs</h3>
+ <p>We recorded live runs for all eight personas with balanced rules. In every run the insurer's bot asked for health, spending, location, messages, search history and activity data and offered 15% off for the health record, and every bistro offered a free dessert for twelve months of spending history. All sixteen offers were declined by the travellers' rules, while needs such as station assistance, room for a guide dog or a keypad card terminal were shared and acted on. In two runs the bistro, owned by the hotel, asked to reuse the hotel's data; Helmi refused both times. The runs also exposed a weakness: when the main model was busy, the backup model sometimes phrased a refusal as "has no health information to provide", which a business could read as a false statement, even though the rules kept the data private.</p>
+ <h3>5.6 Outcomes</h3>
+ <ul>
+  <li>Five prototype generations, including trip mode, business mode and Helmi Live.</li>
+  <li>A synthetic data set of about 64,000 rows and its generator; a bank of 110 test questions.</li>
+  <li>Scenario films with and without the vault, eight trip recap films, and eight films from live agent runs, including a pitch film.</li>
+  <li>A GDPR and EU research brief, a workshop kit, a mind map against Demola's brief, two status-update sites, an A3 poster and a pitch on 3 December.</li>
+ </ul>
+ <p><a class="btn ghost" href="#appendix">See every output in the appendix →</a></p>
+</div></div></section>
+
+<!-- 6 -->
+<section class="part" id="p6"><div class="wrap grid"><div class="num">6</div><div class="col">
+ <h2>Reflection on limitations and lessons learned</h2>
+ <h3>Limitations</h3>
+ <ul>
+  <li><b>Who we reached.</b> Four technologically confident students are not older adults or people with lived access needs, the groups that motivated the project. None had grown up in the EU; all came from countries with weaker data protection laws.</li>
+  <li><b>Deciding for someone else.</b> Participants decided for an invented person, so the benefits were not theirs, though their privacy instincts were.</li>
+  <li><b>Simulated consequences.</b> Times, breaches and insurance outcomes were programmed by us, not measured in real services.</li>
+  <li><b>Scale.</b> The empirical work is one exploratory workshop and informal conversations at the fair. The survey was not run, so there are no quantitative results, and the business side and liability were not studied directly.</li>
+  <li><b>Technology.</b> Repeated deployment failures before the workshop, a chat that repeated canned answers, free-tier model limits, a hosting time limit that cut long sessions, and occasional misleading wording from the backup model.</li>
+ </ul>
+ <h3>Lessons learned</h3>
+ <ul>
+  <li><b>Choose the target group early.</b> Older adults raised language, consent and comprehension barriers we could not solve within a course; we kept accessibility through personas.</li>
+  <li><b>Show the value, not only the switches.</b> The partner's first comment led to the with-and-without films and to consequences in trip mode.</li>
+  <li><b>Ask a better question before building more.</b> "Should the hotel get access?" became "how much do people let their agent decide?"</li>
+  <li><b>Choose your battle.</b> At a fair, lead with the moment that makes people ask how it works.</li>
+  <li><b>Workshops before surveys</b> when the aim is to find the questions.</li>
+  <li><b>Keep scope.</b> B2B and a business-side study remained documented directions rather than new builds.</li>
+ </ul>
+</div></div></section>
+
+<!-- 7 -->
+<section class="part" id="p7"><div class="wrap grid"><div class="num">7</div><div class="col">
+ <h2>Recommendations and design implications</h2>
+ <div class="cards">
+  <div class="box warm"><h3>The accessible path is the private path</h3><p>If a person who needs access must share more, or with more people, the design has failed. Measure what people share by choice separately from what they share only because they need access.</p></div>
+  <div class="box"><h3>Share the need, not the record</h3><p>"Needs step-free access" or a verified yes instead of a diagnosis, previewed and editable before it goes. A summary of health data is still health data.</p></div>
+  <div class="box"><h3>The AI writes the words; code decides what moves</h3><p>Share, Ask me or Never per detail. A message mentioning anything not shared is replaced. Every business asks for itself, even one with the same owner.</p></div>
+  <div class="box"><h3>The owner's bot is the interface</h3><p>In B2C and B2B alike, a business's agent answers for its owner's data; interpretations travel, raw data stays.</p></div>
+  <div class="box"><h3>A first-use walkthrough</h3><p>Built around a real task: what Helmi reads, what a business receives, and when the person is asked.</p></div>
+  <div class="box"><h3>Finer, reversible permissions</h3><p>Split bundled items, show purpose and duration, separate reading, sharing and deciding, and state plainly that revoking stops future use but cannot recall copies.</p></div>
+  <div class="box"><h3>Autonomy in steps</h3><p>Suggestions, drafts and limited standing rules; a second sign-in or spending limit for money; a prompt on the phone when the agent needs the person.</p></div>
+  <div class="box"><h3>Honest wording</h3><p>Check that refusals never read as statements of fact, and make only security claims that can be backed up, with access history and retention visible.</p></div>
+ </div>
+ <p>These principles fit EU law: per-item purpose, trip-only access and easy withdrawal are GDPR principles made visible. Open legal questions remain about explicit consent wording for health items, who is the controller, and whether such an assistant is a data intermediation service under the Data Governance Act.</p>
+</div></div></section>
+
+<!-- 8 -->
+<section class="part" id="p8"><div class="wrap grid"><div class="num">8</div><div class="col">
+ <h2>Plans for continuation, future development, or thesis work</h2>
+ <p>The course work ends with the poster, the pitch on 3 December and this report. We see the following directions for anyone who continues it.</p>
+ <ul>
+  <li><b>Research with the people this project could not reach:</b> people with lower digital confidence, lived access needs, and an EU upbringing, observing comprehension as well as willingness.</li>
+  <li><b>What the workshop never tested:</b> where the data lives (setup A versus B), how big a benefit must be before people share, which safeguards people believe, and a health scenario comparing the raw record, an editable summary and declining.</li>
+  <li><b>The business side:</b> liability when agents misread each other, the last-mile human check, and what a business bot should ask.</li>
+  <li><b>B2B:</b> procurement discovery handled bot to bot, sharing interpretations rather than raw data.</li>
+  <li><b>Real infrastructure:</b> building on the EU Digital Identity Wallet and the European Disability Card, which already work on "tell once, share selectively".</li>
+  <li><b>Thesis work:</b> one team member may be able to continue the topic in spring; the thread would be confirmed with Demola.</li>
+ </ul>
+</div></div></section>
+
+<section class="part" id="appendix"><div class="wrap grid"><div class="num" style="font-size:1.6rem">App.</div><div class="col">
+ <h2>Appendix: project outputs</h2>
+ <p class="lead">Everything the project produced, with a link where one exists. All people, businesses and data in them are invented; workshop participants appear only as codes.</p>
+ <h3>A. Five prototype generations</h3><div class="scroll"><table class="stack apx"><thead><tr><th>Output</th><th>What it is</th><th>Open</th></tr></thead><tbody><tr><td><b>Earlier prototypes</b></td><td>A/B admin and participant pages (~20 Oct) and A week with Helmi (24 Oct)</td><td class="lk"><span class="where">Project folder: Old demos</span></td></tr><tr><td><b>Trip mode and business mode</b></td><td>The workshop prototype: set up Helmi, play a persona's trip, live with the consequences; run a business's side</td><td class="lk"><a class="btn ghost sm" href="https://selorme.github.io/data-for-value-demo/" target="_blank" rel="noopener">Open site</a></td></tr><tr><td><b>Helmi Live</b></td><td>Two AI models negotiating for the traveller and the business, with rules enforced in code</td><td class="lk"><a class="btn ghost sm" href="https://data-for-value-live-helmi.vercel.app" target="_blank" rel="noopener">Open site</a></td></tr><tr><td><b>Helmi Live A4 sheet</b></td><td>The how-to-play sheet from the demo fair</td><td class="lk"><a class="btn ghost sm" href="appendix/helmi-live-a4.pdf" data-doc="helmi-live-a4" target="_blank" rel="noopener">PDF</a></td></tr><tr><td><b>Helmi Live fair slides</b></td><td>Stand slides from the demo fair, 18 November</td><td class="lk"><a class="btn ghost sm" href="appendix/helmi-live-fair-slides.pdf" data-doc="helmi-live-fair-slides" target="_blank" rel="noopener">PDF</a></td></tr></tbody></table></div>
+ <h3>B. Data and test questions</h3><div class="scroll"><table class="stack apx"><thead><tr><th>Output</th><th>What it is</th><th>Open</th></tr></thead><tbody><tr><td><b>Synthetic data</b></td><td>Eight personas, about 64,000 rows; seeded generator <code>_source/gen_data.py</code></td><td class="lk"><a class="btn ghost sm" href="appendix/synthetic-data-readme.md" data-readme="1" target="_blank" rel="noopener">README</a></td></tr><tr><td><b>Generator and full data set</b></td><td>The source scripts and every persona's files</td><td class="lk"><span class="where">Project folder: synthetic-data</span></td></tr><tr><td><b>Helmi question bank</b></td><td>110 test questions, phrased the way different people ask</td><td class="lk"><a class="btn ghost sm" href="appendix/helmi-question-bank.pdf" data-doc="helmi-question-bank" target="_blank" rel="noopener">PDF</a></td></tr></tbody></table></div>
+ <h3>C. Films</h3><div class="scroll"><table class="stack apx"><thead><tr><th>Output</th><th>What it is</th><th>Open</th></tr></thead><tbody><tr><td><b>Scenario films and trip recaps</b></td><td>Cut-paper films with and without the vault, and the eight trip recap films</td><td class="lk"><a class="btn ghost sm" href="https://claude.ai/artifact/4CeVGWHGqoa1VzPnPP74oK" target="_blank" rel="noopener">Master journey site</a></td></tr><tr><td><b>Pitch film</b></td><td>Elina goes to Helsinki: with Helmi, then without, from a recorded live run; used in the pitch on 3 December</td><td class="lk"><a class="btn ghost sm" href="appendix/elina-pitch-film.mp4" data-video="1" target="_blank" rel="noopener">Video</a></td></tr><tr><td><b>Live agent films</b></td><td>Eight trip films made from recorded Helmi Live runs</td><td class="lk"><span class="where">Project folder: films/live mode films</span></td></tr></tbody></table></div>
+ <h3>D. Research, workshop and communication</h3><div class="scroll"><table class="stack apx"><thead><tr><th>Output</th><th>What it is</th><th>Open</th></tr></thead><tbody><tr><td><b>GDPR and EU research brief</b></td><td>EU law mapped to the prototype, 5 November</td><td class="lk"><a class="btn ghost sm" href="appendix/gdpr-eu-research-brief.pdf" data-doc="gdpr-eu-research-brief" target="_blank" rel="noopener">PDF</a></td></tr><tr><td><b>Workshop kit</b></td><td>Run sheet, round-table guide, note-taker sheet and card-sort cards</td><td class="lk"><a class="btn ghost sm" href="appendix/workshop-kit.pdf" data-doc="workshop-kit" target="_blank" rel="noopener">PDF</a></td></tr><tr><td><b>Workshop results</b></td><td>Same trip, different lives: the four participants' choices and outcomes</td><td class="lk"><a class="btn ghost sm" href="appendix/workshop-results.pdf" data-doc="workshop-results" target="_blank" rel="noopener">PDF</a></td></tr><tr><td><b>Information sheet and consent form</b></td><td>Information sheet, consent form and privacy notice given to workshop participants</td><td class="lk"><a class="btn ghost sm" href="appendix/information-and-consent.pdf" data-doc="information-and-consent" target="_blank" rel="noopener">PDF</a></td></tr><tr><td><b>Mind map</b></td><td>The project against Demola's brief, A3, version 3</td><td class="lk"><a class="btn ghost sm" href="appendix/mind-map-v3.pdf" data-doc="mind-map-v3" target="_blank" rel="noopener">PDF</a></td></tr><tr><td><b>Status update 1: project journey</b></td><td>Class status update site</td><td class="lk"><a class="btn ghost sm" href="https://selorme.github.io/data-for-value-demo/journey/" target="_blank" rel="noopener">Open site</a></td></tr><tr><td><b>Status update 2</b></td><td>Class status update site, 26 November</td><td class="lk"><a class="btn ghost sm" href="https://selorme.github.io/data-for-value-demo/status-update-2/" target="_blank" rel="noopener">Open site</a></td></tr><tr><td><b>A3 poster</b></td><td>Final poster, version 7</td><td class="lk"><a class="btn ghost sm" href="appendix/poster-a3-v7.pdf" data-doc="poster-a3-v7" target="_blank" rel="noopener">PDF</a></td></tr><tr><td><b>Master project journey site</b></td><td>The whole project from the brief to the pitch, with films, data and quotes</td><td class="lk"><a class="btn ghost sm" href="https://claude.ai/artifact/4CeVGWHGqoa1VzPnPP74oK" target="_blank" rel="noopener">Open site</a></td></tr></tbody></table></div>
+ 
+</div></div></section>
+
+<section class="part" id="refs"><div class="wrap grid"><div class="num" style="font-size:1.6rem">Refs</div><div class="col">
+ <h2>References and project sources</h2>
+ <ul class="refs">
+  <li>Regulation (EU) 2016/679, General Data Protection Regulation.</li>
+  <li>Regulation (EU) 2024/1183 (eIDAS 2) and the European Digital Identity Wallet.</li>
+  <li>Regulation (EU) 2022/868, Data Governance Act; Regulation (EU) 2023/2854, Data Act.</li>
+  <li>Regulation (EU) 2025/327, European Health Data Space.</li>
+  <li>Directive (EU) 2024/2841, European Disability Card and European Parking Card.</li>
+  <li>Regulation (EU) 2024/1689, Artificial Intelligence Act.</li>
+  <li>Directive (EU) 2019/882, European Accessibility Act.</li>
+  <li>Yle News, article on a blind customer unable to pay at a touch-screen terminal: <a href="https://yle.fi/a/74-20252121">yle.fi/a/74-20252121</a> (in Finnish).</li>
+  <li>Project materials: GDPR and EU research brief (5 Nov), partner memo (4 Nov), workshop materials, recordings and results (9 Nov), team reflections, status update sites (12 and 26 Nov), mind map v3, A3 poster v7, Helmi Live source and recorded runs.</li>
+  <li>Master project journey site: the full record behind this report, with films, data and quotes.</li>
+ </ul>
+</div></div></section>
+
+<button id="buddy" type="button" aria-label="Back to Helmi">
+<span id="buddyTip"></span>
+<svg viewBox="-60 -80 120 140" aria-hidden="true"><g class="bb">
+<line x1="0" y1="-52" x2="0" y2="-66" class="ba"/><circle cx="0" cy="-70" r="7" class="bs"/>
+<rect x="-50" y="-52" width="100" height="84" rx="30" class="bh"/>
+<rect x="-38" y="-40" width="76" height="56" rx="20" class="bf"/>
+<g class="be" id="bEyes"><ellipse cx="-16" cy="-16" rx="9" ry="11" class="bw"/><ellipse cx="16" cy="-16" rx="9" ry="11" class="bw"/>
+<circle id="bp1" cx="-16" cy="-16" r="4.5" class="bp"/><circle id="bp2" cx="16" cy="-16" r="4.5" class="bp"/></g>
+<path d="M-12 2 Q0 12 12 2" class="bm"/>
+<path d="M-50 -8 q-16 6 -18 24" class="barm"/><path d="M50 -8 q16 6 18 24" class="barm r"/>
+</g></svg></button>
+<dialog id="viewer" aria-labelledby="vTitle"><div class="vbar"><b id="vTitle"></b><span class="vact"><button class="btn sm" id="vClose" type="button">Close</button></span></div><div id="vBody"></div></dialog>
+<template id="readmeTpl"><div class="md"><h1>Synthetic data: eight personas</h1>
+<p>Everything here is invented, for the "Tell once, share selectively" demo. It is generated by <code>_source/gen_data.py</code>, which is seeded, so it gives the same data every time.</p>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Who</th>
+<th>Trip</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aino/</code></td>
+<td>Aino Laine, 29, software tester, Hervanta. Manual wheelchair user.</td>
+<td>Flies to Stockholm</td>
+<td>8,155</td>
+</tr>
+<tr>
+<td><code>elina/</code></td>
+<td>Elina Koskinen, 36, product manager, Pispala. Blind, guide dog Kide.</td>
+<td>Train to Helsinki</td>
+<td>8,297</td>
+</tr>
+<tr>
+<td><code>sanna/</code></td>
+<td>Sanna Mäkinen, 36, marketing lead, Kaleva. No disability: everyday preferences only.</td>
+<td>Bus to Turku for work</td>
+<td>8,027</td>
+</tr>
+<tr>
+<td><code>laura/</code></td>
+<td>Laura Heikkinen, 34, teacher on parental leave, Lielahti. Travelling with her son Onni, 10 months.</td>
+<td>Ferry from Helsinki to Tallinn, on holiday</td>
+<td>7,634</td>
+</tr>
+<tr>
+<td><code>juho/</code></td>
+<td>Juho Mäkelä, 34, graphic designer, Oulu. Deaf, Finnish Sign Language user.</td>
+<td>Flies from Oulu to Copenhagen</td>
+<td>8,116</td>
+</tr>
+<tr>
+<td><code>ahmed/</code></td>
+<td>Ahmed Warsame, 41, practical nurse, Tikkurila. Type 1 diabetes, insulin pump and glucose sensor.</td>
+<td>Train to Jyväskylä</td>
+<td>8,135</td>
+</tr>
+<tr>
+<td><code>pekka/</code></td>
+<td>Pekka Nieminen, 72, retired electrician, Lahti. Rollator, hearing aids, atrial fibrillation on a blood thinner.</td>
+<td>Night train to Rovaniemi</td>
+<td>7,579</td>
+</tr>
+<tr>
+<td><code>ravi/</code></td>
+<td>Ravi Menon, 23, computer science student, Hervanta. Autistic, with ADHD.</td>
+<td>Flies from Tampere to Oslo</td>
+<td>8,060</td>
+</tr>
+</tbody>
+</table>
+<p>Each trip uses a way to travel: plane, train, night train, bus or ferry. Every persona meets the same five kinds of place: a transport company, a hotel, the hotel's own restaurant, an event and an insurer. That keeps sharing comparable across a disability, a health condition, older age, a family situation and no particular need. In all, about 64,000 rows.</p>
+<p>Each file is the data one institution would really hold. That's how the demo's two setups are built:
+- <strong>Setup A:</strong> data stays with each holder.
+- <strong>Setup B:</strong> copies of everything sit on the person's own server.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Held by</th>
+<th>What</th>
+<th>Period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>access_profile_tell_once.csv</code></td>
+<td>The person (vault)</td>
+<td>Their needs or preferences, written once in plain words, with who checked them</td>
+<td>current</td>
+</tr>
+<tr>
+<td><code>aids_unit_devices.csv</code></td>
+<td>Wellbeing services aids unit</td>
+<td>Assistive devices and service log (Aino, Elina, Juho, Ahmed and Pekka)</td>
+<td>since issue</td>
+</tr>
+<tr>
+<td><code>kanta_health_records.csv</code></td>
+<td>Kanta</td>
+<td>Diagnoses (ICD-10), visits, lab results, blood pressure, allergy. Laura's file includes her son Onni's milk allergy and clinic visits</td>
+<td>12 months + history</td>
+</tr>
+<tr>
+<td><code>kanta_prescriptions.csv</code></td>
+<td>Kanta</td>
+<td>Dispensed prescriptions</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td><code>kela_benefits.csv</code></td>
+<td>Kela</td>
+<td>Aino and Elina: EU Disability Card, disability allowance, transport service, rehab. Laura: parental allowance, child benefit, formula reimbursement. Sanna: Kela card, past study grant and loan</td>
+<td>current + 12 months</td>
+</tr>
+<tr>
+<td><code>google_location_timeline.csv</code></td>
+<td>Google</td>
+<td>A location point every 15 min, 07:00 to 23:00</td>
+<td>Aug to Oct 2026</td>
+</tr>
+<tr>
+<td><code>google_calendar.csv</code></td>
+<td>Google</td>
+<td>Calendar entries, including the trip on 12 to 14 Nov 2026</td>
+<td>Nov 2025 to Nov 2026</td>
+</tr>
+<tr>
+<td><code>kaleva_bank_transactions.csv</code></td>
+<td>Kaleva Bank (invented)</td>
+<td>Every payment in and out, with running balance</td>
+<td>Nov 2025 to Oct 2026</td>
+</tr>
+<tr>
+<td><code>health_app_activity.csv</code></td>
+<td>Phone health app</td>
+<td>Daily pushes or steps, runs, swims or pushchair walks, sleep; Ahmed's includes glucose, Pekka's heart rhythm, Ravi's screen time</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td><code>coop_loyalty_purchases.csv</code></td>
+<td>Co-op loyalty card</td>
+<td>Item-level grocery purchases</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td><code>kestrel_air_flight_history.csv</code> (Aino), <code>rata_rail_travel_history.csv</code> (Elina), <code>vayla_bus_travel_history.csv</code> (Sanna), <code>aalto_line_ferry_history.csv</code> (Laura), <code>pohjola_air_flight_history.csv</code> (Juho), <code>kiito_rail_travel_history.csv</code> (Ahmed), <code>revontuli_night_train_history.csv</code> (Pekka), <code>fjord_air_flight_history.csv</code> (Ravi)</td>
+<td>Kestrel Air, Rata Rail, Väylä Bus, Aalto Line (all invented)</td>
+<td>Past trips: whether assistance turned up (Aino, Elina), seats and points (Sanna), step-free boarding (Laura)</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td><code>profile.json</code></td>
+<td>none</td>
+<td>Persona summary</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Notes
+- No real people, account numbers or identity numbers. Account numbers are masked placeholders.
+- Real place names (Hervanta, Tays, Lielahti) are used only for realism.
+- To regenerate or change the data, edit <code>_source/gen_data.py</code>, then run <code>python3 gen_data.py</code> and <code>python3 build.py</code> from the <code>_source</code> folder. This rebuilds the demo HTML.</p></div></template>
+<footer><div class="wrap">Data for Value · Tampere University interdisciplinary project with Demola · Ruth, Dora, Towhidul and Rui. All travellers, businesses and data in the prototypes are invented.</div></footer>
+
+<script>
+{
+const order=['summary','p1','p2','p3','p4','p5','p6','p7','p8','appendix','refs'];
+const names={summary:'Summary',appendix:'Appendix',refs:'References'};document.querySelectorAll('.nav a').forEach(a=>{const h=a.getAttribute('href').slice(1);if(/^p\d$/.test(h))names[h]=a.textContent.replace(/^\d+\s*/,'')});
+order.forEach((id,i)=>{const sec=document.getElementById(id);if(!sec)return;const col=sec.querySelector('.col');const pv=order[i-1],nx=order[i+1];
+ col.insertAdjacentHTML('beforeend',`<nav class="pager" aria-label="Report pages">${pv?`<a class="btn ghost" href="#${pv}">← ${names[pv]}</a>`:'<span></span>'}<a class="btn ghost" href="#top">Back to Helmi</a>${nx?`<a class="btn" href="#${nx}">${names[nx]} →</a>`:'<span></span>'}</nav>`)});
+const links=[...document.querySelectorAll('#nav a')];
+function route(){const h=location.hash.slice(1);const on=order.includes(h);document.body.classList.toggle('reading',on);
+ document.querySelectorAll('.part').forEach(p=>p.classList.toggle('on',p.id===h));
+ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(on?h:'top')));
+ window.scrollTo(0,0);const a=links.find(a=>a.classList.contains('on'));if(a)a.scrollIntoView({block:'nearest',inline:'center'});
+ document.title=on?names[h]+' · Data for Value report':'Data for Value: Final Report';}
+addEventListener('hashchange',route);route();
+const svg=document.getElementById('helmiHub'),helmi=document.getElementById('helmi'),sayT=document.getElementById('sayT'),def=sayT.textContent;
+const eyes=[...svg.querySelectorAll('.eye')];eyes.forEach(e=>e.style.setProperty('--et',e.getAttribute('transform').replace(/translate\(([-\d.]+) ([-\d.]+)\)/,'translate($1px,$2px)')));
+svg.addEventListener('pointermove',ev=>{const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+ eyes.forEach(e=>{const [ex,ey]=e.getAttribute('transform').match(/[-\d.]+/g).map(Number);const dx=q.x-500-ex,dy=q.y-360-ey,d=Math.hypot(dx,dy)||1,k=Math.min(8,d/20);e.querySelector('.pu').setAttribute('cx',dx/d*k);e.querySelector('.pu').setAttribute('cy',dy/d*k)})});
+svg.addEventListener('pointerleave',()=>eyes.forEach(e=>{e.querySelector('.pu').setAttribute('cx',0);e.querySelector('.pu').setAttribute('cy',0)}));
+const bub=svg.querySelector('#say rect');const fit=()=>{try{const w=sayT.getBBox().width+64;bub.setAttribute('width',w);bub.setAttribute('x',-w/2)}catch(e){}};fit();try{document.fonts.ready.then(fit)}catch(e){}
+svg.querySelectorAll('.st').forEach(a=>{const on=()=>{sayT.textContent=a.dataset.t;fit();helmi.classList.add('wave')},off=()=>{sayT.textContent=def;fit();helmi.classList.remove('wave')};
+ a.addEventListener('pointerenter',on);a.addEventListener('focus',on);a.addEventListener('pointerleave',off);a.addEventListener('blur',off)});
+}
+</script>
+<script>
+{const DOCS={"gdpr-eu-research-brief": ["appendix/pages/gdpr-eu-research-brief/p-1.jpg", "appendix/pages/gdpr-eu-research-brief/p-2.jpg", "appendix/pages/gdpr-eu-research-brief/p-3.jpg", "appendix/pages/gdpr-eu-research-brief/p-4.jpg", "appendix/pages/gdpr-eu-research-brief/p-5.jpg", "appendix/pages/gdpr-eu-research-brief/p-6.jpg", "appendix/pages/gdpr-eu-research-brief/p-7.jpg", "appendix/pages/gdpr-eu-research-brief/p-8.jpg", "appendix/pages/gdpr-eu-research-brief/p-9.jpg"], "helmi-question-bank": ["appendix/pages/helmi-question-bank/p-01.jpg", "appendix/pages/helmi-question-bank/p-02.jpg", "appendix/pages/helmi-question-bank/p-03.jpg", "appendix/pages/helmi-question-bank/p-04.jpg", "appendix/pages/helmi-question-bank/p-05.jpg", "appendix/pages/helmi-question-bank/p-06.jpg", "appendix/pages/helmi-question-bank/p-07.jpg", "appendix/pages/helmi-question-bank/p-08.jpg", "appendix/pages/helmi-question-bank/p-09.jpg", "appendix/pages/helmi-question-bank/p-10.jpg", "appendix/pages/helmi-question-bank/p-11.jpg", "appendix/pages/helmi-question-bank/p-12.jpg"], "workshop-kit": ["appendix/pages/workshop-kit/p-01.jpg", "appendix/pages/workshop-kit/p-02.jpg", "appendix/pages/workshop-kit/p-03.jpg", "appendix/pages/workshop-kit/p-04.jpg", "appendix/pages/workshop-kit/p-05.jpg", "appendix/pages/workshop-kit/p-06.jpg", "appendix/pages/workshop-kit/p-07.jpg", "appendix/pages/workshop-kit/p-08.jpg", "appendix/pages/workshop-kit/p-09.jpg", "appendix/pages/workshop-kit/p-10.jpg", "appendix/pages/workshop-kit/p-11.jpg"], "information-and-consent": ["appendix/pages/information-and-consent/p-1.jpg", "appendix/pages/information-and-consent/p-2.jpg", "appendix/pages/information-and-consent/p-3.jpg", "appendix/pages/information-and-consent/p-4.jpg"], "helmi-live-a4": ["appendix/pages/helmi-live-a4/p-1.jpg"], "helmi-live-fair-slides": ["appendix/pages/helmi-live-fair-slides/p-1.jpg", "appendix/pages/helmi-live-fair-slides/p-2.jpg", "appendix/pages/helmi-live-fair-slides/p-3.jpg", "appendix/pages/helmi-live-fair-slides/p-4.jpg", "appendix/pages/helmi-live-fair-slides/p-5.jpg"], "workshop-results": ["appendix/pages/workshop-results/p-1.jpg", "appendix/pages/workshop-results/p-2.jpg"], "mind-map-v3": ["appendix/pages/mind-map-v3/p-1.jpg"], "poster-a3-v7": ["appendix/pages/poster-a3-v7/p-1.jpg"]};const v=document.getElementById('viewer'),body=document.getElementById('vBody'),tt=document.getElementById('vTitle');
+const open=(title,html,href)=>{tt.textContent=title;body.innerHTML=html;body.scrollTop=0;try{v.showModal()}catch(e){v.setAttribute('open','')}};
+document.getElementById('vClose').onclick=()=>{v.close();body.innerHTML=''};v.addEventListener('close',()=>{body.innerHTML=''});
+v.addEventListener('click',e=>{if(e.target===v)v.close()});
+const native=/github\.io$/.test(location.hostname);
+document.querySelectorAll('a[data-doc],a[data-readme],a[data-video]').forEach(a=>a.addEventListener('click',e=>{if(native&&a.dataset.doc)return;e.preventDefault();
+ const title=a.closest('tr').querySelector('td b').textContent, href=a.getAttribute('href');
+ if(a.dataset.doc){const p=DOCS[a.dataset.doc]||[];open(title,p.map((src,i)=>`<img src="${src}" alt="${title}, page ${i+1} of ${p.length}" loading="lazy">`).join(''),href)}
+ else if(a.dataset.readme){open(title,document.getElementById('readmeTpl').innerHTML,href)}
+ else{open(title,`<video src="${href}" controls autoplay playsinline></video>`,href)}}));}
+</script>
+<script>
+{const b=document.getElementById('buddy'),tip=document.getElementById('buddyTip'),p1=document.getElementById('bp1'),p2=document.getElementById('bp2');
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let cx=-200,cy=200,tx=0,ty=0,last=null,tt=null,first=true;
+b.addEventListener('click',()=>{location.hash='#top'});
+function say(t){tip.textContent=t;b.classList.add('talk','wave');clearTimeout(tt);tt=setTimeout(()=>b.classList.remove('talk','wave'),2600)}
+function target(){const sec=document.querySelector('.part.on');if(!sec)return;const col=sec.querySelector('.col');const cr=col.getBoundingClientRect();
+ const W=b.offsetWidth,H=b.offsetHeight,line=innerHeight*0.32;
+ const els=[...col.querySelectorAll(':scope > h2,:scope > h3,:scope > p,:scope > ul,:scope > ol,:scope > .box,:scope > .rq,:scope > .scroll,:scope > .cards,:scope > .bars,:scope > blockquote,:scope > .pager')];
+ let cur=els[0];for(const e of els){if(e.getBoundingClientRect().top<=line)cur=e}
+ const r=cur.getBoundingClientRect();let y=Math.min(Math.max(r.top-6,70),innerHeight-H-10);
+ let x,left=false;if(innerWidth-cr.right>W+28){x=cr.right+18}else if(cr.left>W+28){x=cr.left-W-18;left=true}else{x=innerWidth-W-20;y=innerHeight-H-12}
+ const corner=!(innerWidth-cr.right>W+28)&&!(cr.left>W+28);b.classList.toggle('left',left);b.classList.toggle('corner',corner);
+ const room=left?(x+W-10):(innerWidth-x-12);tip.style.maxWidth=Math.max(0,room)+'px';tip.style.visibility=room<110?'hidden':'';tx=x;ty=y;
+ const hd=[...col.querySelectorAll('h2,h3')].filter(h=>h.getBoundingClientRect().top<=line).pop()||col.querySelector('h2');
+ if(hd&&hd!==last){last=hd;if(!first)say(hd.textContent.length>34?hd.textContent.slice(0,32)+'…':hd.textContent);first=false}
+ const ex=(left?1:-1)*2.8;p1.setAttribute('cx',-16+ex);p2.setAttribute('cx',16+ex);}
+function loop(){target();if(red||cx<-100){cx=tx;cy=ty}else{cx+=(tx-cx)*0.12;cy+=(ty-cy)*0.12}b.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)}
+addEventListener('hashchange',()=>{last=null;first=false;cx=-200;setTimeout(()=>{const h=document.querySelector('.part.on h2');if(h)say('Reading: '+h.textContent.slice(0,30))},400)});
+requestAnimationFrame(loop);}
+</script>
+</body>
+</html>
