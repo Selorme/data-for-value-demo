@@ -118,7 +118,7 @@ blockquote{margin:12px 0;padding-left:14px;border-left:3px solid var(--rail);col
 .st:focus-visible .st-ring{stroke:var(--signal)}
 .st{transition:transform .2s}
 .hub-list{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.hub-list a{display:flex;gap:8px;overflow-wrap:anywhere;align-items:center;min-height:48px;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem}
+.hub-list a{display:flex;gap:8px;hyphens:manual;align-items:center;min-height:48px;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem}
 .hub-list b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--rail);color:var(--on-rail);display:grid;place-items:center;font:700 .85rem var(--fd)}
 @media(max-width:720px){.hub-list{display:grid}.sl,#say{display:none}}
 .hub-more{text-align:center;margin-top:18px}
@@ -157,6 +157,10 @@ body.reading #buddy{display:block}
 @media(prefers-reduced-motion:no-preference){#buddy .bb{animation:bbob 2.6s ease-in-out infinite}@keyframes bbob{50%{transform:translateY(-5px)}}
  #buddy .be{animation:bblink 4.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes bblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}}
 @media(max-width:900px){#buddy{width:50px;height:59px}#buddyTip{font-size:.75rem}}
+.hub-say{display:none;position:relative;margin:4px auto 6px;width:max-content;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px 16px;font:600 .95rem var(--fb);color:var(--ink);text-align:center}
+.hub-say::before{content:"";position:absolute;left:50%;top:-8px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--line)}
+.hub-say::after{content:"";position:absolute;left:50%;top:-6px;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--surface)}
+@media(max-width:720px){.hub-say{display:block}}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-3);font-size:.88rem}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -222,7 +226,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-3);font-s
  <circle class="badge" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">8</text>
  <text class="sl" x="-70" y="8" style="text-anchor:end">Continuation</text></a>
 </svg>
-<div class="hub-list"><a href="#p1"><b>1</b>Background</a><a href="#p2"><b>2</b>Context</a><a href="#p3"><b>3</b>Research questions</a><a href="#p4"><b>4</b>Methods</a><a href="#p5"><b>5</b>Results</a><a href="#p6"><b>6</b>Limitations</a><a href="#p7"><b>7</b>Recommendations</a><a href="#p8"><b>8</b>Continuation</a></div>
+<p class="hub-say" aria-hidden="true">Hi, I'm Helmi. Pick a stop to read our report.</p>
+<div class="hub-list"><a href="#p1"><b>1</b>Background</a><a href="#p2"><b>2</b>Context</a><a href="#p3"><b>3</b>Research questions</a><a href="#p4"><b>4</b>Methods</a><a href="#p5"><b>5</b>Results</a><a href="#p6"><b>6</b>Limitations</a><a href="#p7"><b>7</b>Recommend&shy;ations</a><a href="#p8"><b>8</b>Continuation</a></div>
 <p class="hub-more"><a class="btn" href="#summary">Read the summary</a> <a class="btn ghost" href="#appendix">Appendix</a> <a class="btn ghost" href="#refs">References</a></p>
 </div>
 </div></section>
